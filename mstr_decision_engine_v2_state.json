@@ -1,12 +1,12 @@
 {
   "fingerprint": {
-    "annual_dividends_b": 1.406117,
-    "average_btc_cost": 75446.0,
-    "basic_shares_m": 429.621,
-    "btc_div_coverage_years": 36.515266,
-    "btc_holdings": 851305.0,
-    "btc_price": 60312.96,
-    "btc_yield_ytd_pct": -4.9,
+    "annual_dividends_b": 1.378004,
+    "average_btc_cost": 75424.0,
+    "basic_shares_m": 429.904,
+    "btc_div_coverage_years": 37.905393,
+    "btc_holdings": 852500.0,
+    "btc_price": 61271.3,
+    "btc_yield_ytd_pct": -4.8,
     "debt_b": 6.714,
     "debt_schedule": [
       {
@@ -46,34 +46,34 @@
         "put_date": "2029-06-15"
       }
     ],
-    "diluted_shares_m": 459.192,
-    "preferred_b": 12.486,
-    "usd_div_coverage_months": 41.117499,
-    "usd_reserve_b": 4.818
+    "diluted_shares_m": 459.445,
+    "preferred_b": 12.251,
+    "usd_div_coverage_months": 39.413529,
+    "usd_reserve_b": 4.526
   },
-  "fingerprint_hash": "a3d05d02fbc53d2d0899da08125efc8f0aa89cc61c5111cdd44c05299d6ee5c9",
-  "last_action": "SELL",
-  "updated_at_utc": "2026-11-30T03:33:23+00:00",
+  "fingerprint_hash": "1b56a7b54e9b1dd62fb8644530b6b20f3d295e746928d7ba02c913cf1a8bae27",
+  "last_action": "HOLD",
+  "updated_at_utc": "2026-12-01T10:58:52+00:00",
   "zones": {
-    "accretion_score": -0.9598786897048979,
-    "accumulate_mnav": 0.8419747623799966,
-    "accumulate_price": 65.00322770634874,
-    "effective_vol": 0.746483272050546,
-    "expected_drift": -1.7007698141255643,
-    "fair_ev_nav": 0.8419747623799966,
-    "fair_price": 65.00322770634874,
-    "hold_mnav": 1.0524684529749957,
-    "hold_price": 81.25403463293593,
+    "accretion_score": -0.8847345490649142,
+    "accumulate_mnav": 0.8521839270886864,
+    "accumulate_price": 67.6333196284305,
+    "effective_vol": 0.7463974191653843,
+    "expected_drift": -1.445099218297688,
+    "fair_ev_nav": 0.8521839270886864,
+    "fair_price": 67.6333196284305,
+    "hold_mnav": 1.065229908860858,
+    "hold_price": 84.54164953553813,
     "liquidity_score": 1,
     "maturity_pressure": 0.0,
     "merton_optimal_weight": 0.0,
-    "reduce_mnav": 1.0524684529749957,
-    "reduce_price": 81.25403463293593,
-    "risk_score": 0.43310409006318246,
-    "strong_buy_mnav": 0.6735798099039974,
-    "strong_buy_price": 48.75242077976155,
-    "structural_floor": 0.2606304767050991,
-    "tail_coverage_score": 0.9561665863438187,
-    "uncertainty_band": 0.17795980837883812
+    "reduce_mnav": 1.065229908860858,
+    "reduce_price": 84.54164953553813,
+    "risk_score": 0.4329967739567303,
+    "strong_buy_mnav": 0.6817471416709492,
+    "strong_buy_price": 50.72498972132287,
+    "structural_floor": 0.25728559495065867,
+    "tail_coverage_score": 0.9741343782755686,
+    "uncertainty_band": 0.17794126809202332
   }
 }

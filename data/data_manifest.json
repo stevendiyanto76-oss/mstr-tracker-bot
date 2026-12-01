@@ -1,8 +1,8 @@
 {
   "dataset": "historical_mstr_btc_2020_2026.csv",
-  "sha256": "7EF68EBC0730A319D545FE49DC6E9FD77B3914AE8A27E98924B89BAA874D50D8",
-  "rows": 1762,
-  "date_range": "2020-01-02 to 2026-11-30",
+  "sha256": "AC97241ADDD7A68056F0EBA798CC4717354C0D32CD4FABD8B2ECD3F446C58EAB",
+  "rows": 1763,
+  "date_range": "2020-01-02 to 2026-12-01",
   "columns": [
     "Date",
     "BTC_Price_USD",
@@ -14,6 +14,6 @@
   "governance": {
     "immutability": "VERIFIED",
     "source": "Consolidated SEC Form 8-K / Strategy.com / Yahoo / CoinGecko",
-    "last_audited": "2026-11-30"
+    "last_audited": "2026-12-01"
   }
 }
