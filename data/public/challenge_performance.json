@@ -1,7 +1,7 @@
 {
   "challenge_id": "mstr-live-thesis-v1",
   "data_sufficient": true,
-  "generated_at": "2026-12-01T19:58:30.883Z",
+  "generated_at": "2026-12-02T16:15:51.604Z",
   "insufficiency_reasons": [],
   "methodology": {
     "benchmark_fee_pct": "0",
@@ -12,34 +12,34 @@
     "volatility": "Sample standard deviation of available observation returns; not annualized"
   },
   "metrics": {
-    "alpha_vs_btc_pct": "16.86136932941086",
-    "alpha_vs_mstr_buy_hold_pct": "15.83377285998855",
+    "alpha_vs_btc_pct": "18.389063345035183",
+    "alpha_vs_mstr_buy_hold_pct": "15.837417184086444",
     "challenge": {
       "best_period_pct": "13.251696024951807",
       "max_drawdown_pct": "-21.99184032186251",
-      "return_pct": "16.842549644339577",
-      "volatility_pct": "2.945183246072271",
+      "return_pct": "16.869511652956604",
+      "volatility_pct": "2.9459995801543513",
       "worst_period_pct": "-11.162588099251899"
     },
     "direct_btc": {
       "best_period_pct": "152.23953453806024",
       "max_drawdown_pct": "-63.50855481502302",
-      "return_pct": "-0.018819685071280734",
-      "volatility_pct": "16.661010349401863",
+      "return_pct": "-1.51955169207858",
+      "volatility_pct": "16.65984223928167",
       "worst_period_pct": "-61.08151617615761"
     },
     "mstr_buy_hold": {
       "best_period_pct": "141.53130622091768",
       "max_drawdown_pct": "-66.62574895169122",
-      "return_pct": "1.0087767843510287",
-      "volatility_pct": "16.641779857469682",
+      "return_pct": "1.0320944688701594",
+      "volatility_pct": "16.64191172717895",
       "worst_period_pct": "-60.384163440728585"
     }
   },
   "ranges": {
     "1D": {
       "data_sufficient": false,
-      "end_at": "2026-12-01T19:58:30.883Z",
+      "end_at": "2026-12-02T16:15:51.604Z",
       "insufficiency_reasons": [
         "At least two source-labelled observations are required."
       ],
@@ -69,43 +69,43 @@
         }
       },
       "observation_count": 1,
-      "start_at": "2026-11-30T19:58:30.883Z"
+      "start_at": "2026-12-01T16:15:51.604Z"
     },
     "1M": {
       "data_sufficient": true,
-      "end_at": "2026-12-01T19:58:30.883Z",
+      "end_at": "2026-12-02T16:15:51.604Z",
       "insufficiency_reasons": [],
       "metrics": {
-        "alpha_vs_btc_pct": "4.124022578293653",
-        "alpha_vs_mstr_buy_hold_pct": "15.743382212959267",
+        "alpha_vs_btc_pct": "5.376335048017944",
+        "alpha_vs_mstr_buy_hold_pct": "15.7470085191301",
         "challenge": {
-          "best_period_pct": "9.684019963320752",
+          "best_period_pct": "9.7093301050491",
           "max_drawdown_pct": "-21.99184032186251",
-          "return_pct": "-13.770535355389635",
-          "volatility_pct": "4.119102575224856",
+          "return_pct": "-13.750637470793093",
+          "volatility_pct": "4.12312625874817",
           "worst_period_pct": "-11.162588099251899"
         },
         "direct_btc": {
-          "best_period_pct": "2.98837246437572",
+          "best_period_pct": "1.4425020673665923",
           "max_drawdown_pct": "-20.2943677918082",
-          "return_pct": "-17.894557933683288",
-          "volatility_pct": "2.6606214088581415",
+          "return_pct": "-19.126972518811037",
+          "volatility_pct": "2.534942814154672",
           "worst_period_pct": "-9.228104503137333"
         },
         "mstr_buy_hold": {
-          "best_period_pct": "9.688303341902307",
+          "best_period_pct": "9.713624678663239",
           "max_drawdown_pct": "-36.411932979158166",
-          "return_pct": "-29.5139175683489",
-          "volatility_pct": "5.587283668502716",
+          "return_pct": "-29.497645989923193",
+          "volatility_pct": "5.59056334876119",
           "worst_period_pct": "-13.861824623560674"
         }
       },
       "observation_count": 18,
-      "start_at": "2026-11-01T19:58:30.883Z"
+      "start_at": "2026-11-02T16:15:51.604Z"
     },
     "1W": {
       "data_sufficient": false,
-      "end_at": "2026-12-01T19:58:30.883Z",
+      "end_at": "2026-12-02T16:15:51.604Z",
       "insufficiency_reasons": [
         "At least two source-labelled observations are required."
       ],
@@ -135,66 +135,66 @@
         }
       },
       "observation_count": 1,
-      "start_at": "2026-11-24T19:58:30.883Z"
+      "start_at": "2026-11-25T16:15:51.604Z"
     },
     "3M": {
       "data_sufficient": true,
-      "end_at": "2026-12-01T19:58:30.883Z",
+      "end_at": "2026-12-02T16:15:51.604Z",
       "insufficiency_reasons": [],
       "metrics": {
-        "alpha_vs_btc_pct": "14.819892307778394",
-        "alpha_vs_mstr_buy_hold_pct": "31.183303701566736",
+        "alpha_vs_btc_pct": "15.983503720334333",
+        "alpha_vs_mstr_buy_hold_pct": "31.19049384568313",
         "challenge": {
-          "best_period_pct": "9.684019963320752",
+          "best_period_pct": "9.7093301050491",
           "max_drawdown_pct": "-21.99184032186251",
-          "return_pct": "-9.05654223680864",
-          "volatility_pct": "3.5724237323390704",
+          "return_pct": "-9.035556574484971",
+          "volatility_pct": "3.5755115851082557",
           "worst_period_pct": "-11.162588099251899"
         },
         "direct_btc": {
           "best_period_pct": "6.985990743329299",
           "max_drawdown_pct": "-31.648196968817167",
-          "return_pct": "-23.876434544587035",
-          "volatility_pct": "3.433437339810542",
+          "return_pct": "-25.019060294819305",
+          "volatility_pct": "3.3678275643144455",
           "worst_period_pct": "-10.150570402167201"
         },
         "mstr_buy_hold": {
-          "best_period_pct": "9.688303341902307",
+          "best_period_pct": "9.713624678663239",
           "max_drawdown_pct": "-53.827893175074195",
-          "return_pct": "-40.239845938375375",
-          "volatility_pct": "6.857835392998385",
+          "return_pct": "-40.2260504201681",
+          "volatility_pct": "6.859694621064049",
           "worst_period_pct": "-20.069980854294574"
         }
       },
       "observation_count": 25,
-      "start_at": "2026-09-01T19:58:30.883Z"
+      "start_at": "2026-09-02T16:15:51.604Z"
     },
     "ALL": {
       "data_sufficient": true,
-      "end_at": "2026-12-01T19:58:30.883Z",
+      "end_at": "2026-12-02T16:15:51.604Z",
       "insufficiency_reasons": [],
       "metrics": {
-        "alpha_vs_btc_pct": "16.86136932941086",
-        "alpha_vs_mstr_buy_hold_pct": "15.83377285998855",
+        "alpha_vs_btc_pct": "18.389063345035183",
+        "alpha_vs_mstr_buy_hold_pct": "15.837417184086444",
         "challenge": {
           "best_period_pct": "13.251696024951807",
           "max_drawdown_pct": "-21.99184032186251",
-          "return_pct": "16.842549644339577",
-          "volatility_pct": "2.945183246072271",
+          "return_pct": "16.869511652956604",
+          "volatility_pct": "2.9459995801543513",
           "worst_period_pct": "-11.162588099251899"
         },
         "direct_btc": {
           "best_period_pct": "152.23953453806024",
           "max_drawdown_pct": "-63.50855481502302",
-          "return_pct": "-0.018819685071280734",
-          "volatility_pct": "16.661010349401863",
+          "return_pct": "-1.51955169207858",
+          "volatility_pct": "16.65984223928167",
           "worst_period_pct": "-61.08151617615761"
         },
         "mstr_buy_hold": {
           "best_period_pct": "141.53130622091768",
           "max_drawdown_pct": "-66.62574895169122",
-          "return_pct": "1.0087767843510287",
-          "volatility_pct": "16.641779857469682",
+          "return_pct": "1.0320944688701594",
+          "volatility_pct": "16.64191172717895",
           "worst_period_pct": "-60.384163440728585"
         }
       },
@@ -203,30 +203,30 @@
     },
     "YTD": {
       "data_sufficient": true,
-      "end_at": "2026-12-01T19:58:30.883Z",
+      "end_at": "2026-12-02T16:15:51.604Z",
       "insufficiency_reasons": [],
       "metrics": {
-        "alpha_vs_btc_pct": "16.86136932941086",
-        "alpha_vs_mstr_buy_hold_pct": "15.83377285998855",
+        "alpha_vs_btc_pct": "18.389063345035183",
+        "alpha_vs_mstr_buy_hold_pct": "15.837417184086444",
         "challenge": {
           "best_period_pct": "13.251696024951807",
           "max_drawdown_pct": "-21.99184032186251",
-          "return_pct": "16.842549644339577",
-          "volatility_pct": "2.945183246072271",
+          "return_pct": "16.869511652956604",
+          "volatility_pct": "2.9459995801543513",
           "worst_period_pct": "-11.162588099251899"
         },
         "direct_btc": {
           "best_period_pct": "152.23953453806024",
           "max_drawdown_pct": "-63.50855481502302",
-          "return_pct": "-0.018819685071280734",
-          "volatility_pct": "16.661010349401863",
+          "return_pct": "-1.51955169207858",
+          "volatility_pct": "16.65984223928167",
           "worst_period_pct": "-61.08151617615761"
         },
         "mstr_buy_hold": {
           "best_period_pct": "141.53130622091768",
           "max_drawdown_pct": "-66.62574895169122",
-          "return_pct": "1.0087767843510287",
-          "volatility_pct": "16.641779857469682",
+          "return_pct": "1.0320944688701594",
+          "volatility_pct": "16.64191172717895",
           "worst_period_pct": "-60.384163440728585"
         }
       },
@@ -1247,14 +1247,14 @@
       "timestamp": "2026-11-22T05:25:27.199Z"
     },
     {
-      "challenge_portfolio_usd": "922.01665",
+      "challenge_portfolio_usd": "922.22941",
       "direct_btc_quantity": "0.01371671081681931444274957797820935778132",
-      "direct_btc_usd": "831.5938364950573077799020218676533339384",
+      "direct_btc_usd": "819.1114924846435634438554784117030362638",
       "freshness": "fresh",
       "invested_capital_usd": "891.888",
       "mstr_buy_hold_quantity": "9.178827234527057859428188011742512504705",
-      "mstr_buy_hold_usd": "783.2981691264528000789529944520766608703",
-      "timestamp": "2026-12-01T19:58:30.883Z"
+      "mstr_buy_hold_usd": "783.4789920229729831187837297559079883666",
+      "timestamp": "2026-12-02T16:15:51.604Z"
     }
   ],
   "status": "active"
