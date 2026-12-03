@@ -1,6 +1,6 @@
 {
   "challenge_id": "mstr-live-thesis-v1",
-  "count": 23,
+  "count": 25,
   "events": [
     {
       "actual_fx_rate": null,
@@ -990,8 +990,94 @@
       "to_currency": null,
       "type": "BUY",
       "value_usd": "163.6"
+    },
+    {
+      "actual_fx_rate": null,
+      "amount": "44",
+      "asset": null,
+      "balance_after": {
+        "cash_idr": "0",
+        "cash_usd": "44.37165",
+        "initialized": true,
+        "mstr_average_cost": "98.88225462962962962962962962962962962972",
+        "mstr_quantity": "10.8",
+        "net_contributions_usd": "935.888",
+        "realized_pl_usd": "176.412"
+      },
+      "balance_before": {
+        "cash_idr": "0",
+        "cash_usd": "0.37165",
+        "initialized": true,
+        "mstr_average_cost": "98.88225462962962962962962962962962962972",
+        "mstr_quantity": "10.8",
+        "net_contributions_usd": "891.888",
+        "realized_pl_usd": "176.412"
+      },
+      "base_amount_usd": "44",
+      "currency": "USD",
+      "event_id": "CH-000038",
+      "from_amount": null,
+      "from_currency": null,
+      "opening_mstr_average_cost": null,
+      "opening_mstr_quantity": null,
+      "price_usd": null,
+      "quantity": null,
+      "related_event_id": null,
+      "source_commit_sha": "2208b5baf9ab8d111252df46a7a29dc3d1743fe8",
+      "status": "active",
+      "target_event_id": null,
+      "thesis_zone": null,
+      "timestamp_utc": "2026-12-03T12:28:02+00:00",
+      "timestamp_wib": "2026-12-03T19:28:02+07:00",
+      "to_amount": null,
+      "to_currency": null,
+      "type": "DEPOSIT",
+      "value_usd": "44"
+    },
+    {
+      "actual_fx_rate": null,
+      "amount": "43.02656",
+      "asset": "MSTR",
+      "balance_after": {
+        "cash_idr": "0",
+        "cash_usd": "1.34509",
+        "initialized": true,
+        "mstr_average_cost": "97.17940080475857242827151854443666899939",
+        "mstr_quantity": "11.432",
+        "net_contributions_usd": "935.888",
+        "realized_pl_usd": "176.412"
+      },
+      "balance_before": {
+        "cash_idr": "0",
+        "cash_usd": "44.37165",
+        "initialized": true,
+        "mstr_average_cost": "98.88225462962962962962962962962962962972",
+        "mstr_quantity": "10.8",
+        "net_contributions_usd": "935.888",
+        "realized_pl_usd": "176.412"
+      },
+      "base_amount_usd": null,
+      "currency": "USD",
+      "event_id": "CH-000039",
+      "from_amount": null,
+      "from_currency": null,
+      "opening_mstr_average_cost": null,
+      "opening_mstr_quantity": null,
+      "price_usd": "68.08",
+      "quantity": "0.632",
+      "related_event_id": null,
+      "source_commit_sha": "2208b5baf9ab8d111252df46a7a29dc3d1743fe8",
+      "status": "active",
+      "target_event_id": null,
+      "thesis_zone": null,
+      "timestamp_utc": "2026-12-03T12:28:34+00:00",
+      "timestamp_wib": "2026-12-03T19:28:34+07:00",
+      "to_amount": null,
+      "to_currency": null,
+      "type": "BUY",
+      "value_usd": "43.02656"
     }
   ],
-  "generated_at": "2026-12-02T16:15:51.604Z",
+  "generated_at": "2026-12-03T18:18:38.501Z",
   "schema_version": 1
 }
