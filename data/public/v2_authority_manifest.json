@@ -3,9 +3,9 @@
   "event_count": 41,
   "latest_event_id": "CH-000041",
   "ledger_hash": "57e12a717cb81b6f62ca47aaa775e85792219bdf48c1b57b0b452afa80b105b2",
-  "mirrored_at": "2026-12-19T19:53:31.190846+00:00",
+  "mirrored_at": "2026-12-19T23:11:59.850332+00:00",
   "role": "backup_audit_mirror",
   "schema_version": 1,
-  "snapshot_generated_at": "2026-12-19T19:53:29.586Z",
+  "snapshot_generated_at": "2026-12-19T23:11:58.008Z",
   "source_endpoint": "mstr-challenge-v2-production"
 }
