@@ -1,28 +1,28 @@
 {
   "audit": {
-    "generated_at": "2026-12-22T16:58:38.120Z",
+    "generated_at": "2026-12-22T22:11:25.086Z",
     "ledger_hash": "57e12a717cb81b6f62ca47aaa775e85792219bdf48c1b57b0b452afa80b105b2",
     "source_commit_sha": "2208b5baf9ab8d111252df46a7a29dc3d1743fe8"
   },
   "challenge": {
     "id": "mstr-live-thesis-v1",
     "include_legacy_position": false,
-    "last_updated_at": "2026-12-22T16:58:38.120Z",
+    "last_updated_at": "2026-12-22T22:11:25.086Z",
     "name": "MSTR Live Thesis Challenge",
     "start_at": "2026-06-26T22:13:45+00:00",
     "status": "active"
   },
   "disclaimer": "Public ledger history is not broker verification and is not investment advice.",
-  "generated_at": "2026-12-22T16:58:38.120Z",
+  "generated_at": "2026-12-22T22:11:25.086Z",
   "market": {
-    "btc_as_of": "2026-12-22T16:58:38.120Z",
-    "btc_price": "45351.79677675242",
-    "fetched_at": "2026-12-22T16:58:38.120Z",
+    "btc_as_of": "2026-12-22T22:11:25.086Z",
+    "btc_price": "48279.64607939084",
+    "fetched_at": "2026-12-22T22:11:25.086Z",
     "freshness": "fresh",
     "fx_as_of": "2026-12-22",
-    "market_status": "OPEN",
-    "mstr_price": "58.14",
-    "price_as_of": "2026-12-22T16:58:38.120Z",
+    "market_status": "CLOSED",
+    "mstr_price": "61.51",
+    "price_as_of": "2026-12-22T22:11:25.086Z",
     "sources": {
       "BTC": "Strategy",
       "MSTR": "Strategy",
@@ -32,23 +32,23 @@
     "warnings": []
   },
   "portfolio": {
-    "absolute_pl_usd": "-265.04643",
-    "cash_allocation_pct": "0.006237881421235914807721974263323012814551",
+    "absolute_pl_usd": "-223.15059",
+    "cash_allocation_pct": "0.005896141526540463085230785296615736374137",
     "cash_idr": "0",
     "cash_idr_equivalent": "0",
     "cash_usd": "0.04509",
-    "mstr_allocation_pct": "99.99376211857876408519227802573667698719",
+    "mstr_allocation_pct": "99.99410385847345953691476921470338426363",
     "mstr_average_cost": "93.64984797297297297297297297297297297305",
     "mstr_cost_basis": "1164.254910000000000000000000000000000001",
-    "mstr_market_value": "722.79648",
+    "mstr_market_value": "764.69232",
     "mstr_quantity": "12.432",
     "net_contributions_usd": "987.888",
     "realized_pl_usd": "176.412",
     "setup_required": false,
-    "total_portfolio_idr": "13329198.5508",
-    "total_portfolio_usd": "722.84157",
-    "total_return_pct": "-26.82960315339390700160342063067878140032",
-    "unrealized_pl_usd": "-441.458430000000000000000000000000000001"
+    "total_portfolio_idr": "14101757.8404",
+    "total_portfolio_usd": "764.73741",
+    "total_return_pct": "-22.58865276225645012390068509790583547933",
+    "unrealized_pl_usd": "-399.562590000000000000000000000000000001"
   },
   "schema_version": 1
 }
