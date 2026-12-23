@@ -1,34 +1,34 @@
 {
   "audit": {
-    "generated_at": "2026-12-23T02:36:54.107Z",
+    "generated_at": "2026-12-23T09:13:03.073Z",
     "ledger_hash": "57e12a717cb81b6f62ca47aaa775e85792219bdf48c1b57b0b452afa80b105b2",
     "source_commit_sha": "2208b5baf9ab8d111252df46a7a29dc3d1743fe8"
   },
   "challenge": {
     "id": "mstr-live-thesis-v1",
     "include_legacy_position": false,
-    "last_updated_at": "2026-12-23T02:36:54.107Z",
+    "last_updated_at": "2026-12-23T09:13:03.073Z",
     "name": "MSTR Live Thesis Challenge",
     "start_at": "2026-06-26T22:13:45+00:00",
     "status": "active"
   },
   "disclaimer": "Public ledger history is not broker verification and is not investment advice.",
-  "generated_at": "2026-12-23T02:36:54.107Z",
+  "generated_at": "2026-12-23T09:13:03.073Z",
   "market": {
-    "btc_as_of": "2026-12-23T02:36:54.107Z",
-    "btc_price": "46784.15956504934",
-    "fetched_at": "2026-12-23T02:36:54.107Z",
+    "btc_as_of": "2026-12-23T09:13:03.073Z",
+    "btc_price": "47304.137800377335",
+    "fetched_at": "2026-12-23T09:13:03.073Z",
     "freshness": "fresh",
-    "fx_as_of": "2026-12-22",
+    "fx_as_of": "2026-12-23",
     "market_status": "CLOSED",
     "mstr_price": "61.51",
-    "price_as_of": "2026-12-23T02:36:54.107Z",
+    "price_as_of": "2026-12-23T09:13:03.073Z",
     "sources": {
       "BTC": "Strategy",
       "MSTR": "Strategy",
       "USD_IDR": "Bank Indonesia JISDOR"
     },
-    "usd_idr": "18440",
+    "usd_idr": "18442",
     "warnings": []
   },
   "portfolio": {
@@ -45,7 +45,7 @@
     "net_contributions_usd": "987.888",
     "realized_pl_usd": "176.412",
     "setup_required": false,
-    "total_portfolio_idr": "14101757.8404",
+    "total_portfolio_idr": "14103287.31522",
     "total_portfolio_usd": "764.73741",
     "total_return_pct": "-22.58865276225645012390068509790583547933",
     "unrealized_pl_usd": "-399.562590000000000000000000000000000001"
