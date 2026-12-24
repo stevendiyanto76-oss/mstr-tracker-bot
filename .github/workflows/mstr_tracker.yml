@@ -8,8 +8,12 @@ on:
       - ".github/workflows/mstr_tracker.yml"
 
   schedule:
-    # 05:25 WIB = 22:25 UTC (Laporan Harian Pagi: Decision Engine + Portofolio & Rekomendasi)
-    - cron: "25 22 * * *"
+    # Catatan: cron GitHub Actions bersifat best-effort (bisa telat saat antrian padat).
+    # Gunakan menit non-puncak + jadwal cadangan dengan guard 1x/hari WIB agar tidak duplikat:
+    # - Primer : 05:13 WIB = 22:13 UTC
+    # - Backup : 06:47 WIB = 23:47 UTC
+    - cron: "13 22 * * *"
+    - cron: "47 23 * * *"
 
   workflow_dispatch:
     inputs:
@@ -31,24 +35,57 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
+      - name: Check Once-Per-Day WIB Schedule Guard
+        id: schedule_guard
+        if: ${{ github.event_name == 'schedule' }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+
+          wib = timezone(timedelta(hours=7))
+          today_wib = datetime.now(wib).date().isoformat()
+          state_path = Path("mstr_decision_engine_v2_state.json")
+          already_sent = False
+          if state_path.exists():
+              try:
+                  state = json.loads(state_path.read_text(encoding="utf-8"))
+                  updated_raw = state.get("updated_at_utc")
+                  if updated_raw:
+                      updated_wib = datetime.fromisoformat(updated_raw.replace("Z", "+00:00")).astimezone(wib).date().isoformat()
+                      already_sent = (updated_wib == today_wib)
+              except Exception as exc:
+                  print(f"::warning::Gagal membaca state guard: {exc}")
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if gh_out:
+              with open(gh_out, "a", encoding="utf-8") as f:
+                  f.write(f"skip={'true' if already_sent else 'false'}\n")
+          print(f"today_wib={today_wib} already_sent={already_sent}")
+          PY
+
       - name: Install Dependencies
+        if: ${{ steps.schedule_guard.outputs.skip != 'true' }}
         run: |
           python -m pip install --upgrade pip
           pip install requests curl_cffi pandas
 
       - name: Syntax Check
+        if: ${{ steps.schedule_guard.outputs.skip != 'true' }}
         run: python -m py_compile mstr_bot.py
 
       - name: Run MSTR Bot
+        if: ${{ steps.schedule_guard.outputs.skip != 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -61,7 +98,7 @@ jobs:
           fi
 
       - name: Persist MSTR State and Dataset
-        if: ${{ !github.event.inputs.custom_file }}
+        if: ${{ steps.schedule_guard.outputs.skip != 'true' && !github.event.inputs.custom_file }}
         shell: bash
         run: |
           STATE_FILE="mstr_decision_engine_v2_state.json"

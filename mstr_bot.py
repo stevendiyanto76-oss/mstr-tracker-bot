@@ -668,6 +668,17 @@ def fetch_strategy_snapshot(
         "net_leverage": (_parse_number(btc.get("debtByBN"), "debtByBN") or 0) / 100 if btc.get("debtByBN") is not None else None,
         "amplification": (_parse_number(btc.get("debtPrefByBN"), "debtPrefByBN") or 0) / 100 if btc.get("debtPrefByBN") is not None else None,
     }
+    direct_usd_reserve_b = (
+        _money_to_b(btc.get("usdReserve"), "usdReserve", "m")
+        or _money_to_b(mstr.get("usdReserve"), "usdReserve", "m")
+        or _money_to_b(btc.get("cashReserve"), "cashReserve", "m")
+        or _money_to_b(mstr.get("cashReserve"), "cashReserve", "m")
+    )
+    resolved_usd_reserve_b = (
+        direct_usd_reserve_b
+        if direct_usd_reserve_b is not None and direct_usd_reserve_b >= 0
+        else market_cap_b + debt_b + preferred_b - enterprise_value_b
+    )
     snapshot = StrategySnapshot(
         snapshot_date=snapshot_date or _wib_today(),
         btc_price=_require_number(btc.get("ufPrice"), "btc_price", positive=True),
@@ -681,7 +692,7 @@ def fetch_strategy_snapshot(
         enterprise_value_b=enterprise_value_b,
         debt_b=debt_b,
         preferred_b=preferred_b,
-        usd_reserve_b=market_cap_b + debt_b + preferred_b - enterprise_value_b,
+        usd_reserve_b=resolved_usd_reserve_b,
         usd_div_coverage_months=_require_number(btc.get("usdMonthsOfDividends"), "usdMonthsOfDividends", positive=False),
         btc_div_coverage_years=_require_number(btc.get("btcYearsOfDividends"), "btcYearsOfDividends", positive=False),
         annual_dividends_b=_require_money_b(btc.get("totalAnnualDividends"), "totalAnnualDividends", "usd", positive=False),
@@ -750,7 +761,11 @@ def calculate_financial_metrics(snapshot: StrategySnapshot) -> FinancialMetrics:
     btc_nav_b = snapshot.btc_price * snapshot.btc_holdings / 1e9
     basic_market_cap_b = snapshot.mstr_price * snapshot.basic_shares_m / 1000
     diluted_market_cap_b = snapshot.mstr_price * snapshot.diluted_shares_m / 1000
-    usd_reserve_b = round(snapshot.market_cap_b + snapshot.debt_b + snapshot.preferred_b - snapshot.enterprise_value_b, 12)
+    usd_reserve_b = (
+        round(snapshot.usd_reserve_b, 12)
+        if math.isfinite(snapshot.usd_reserve_b) and snapshot.usd_reserve_b >= 0
+        else round(snapshot.market_cap_b + snapshot.debt_b + snapshot.preferred_b - snapshot.enterprise_value_b, 12)
+    )
     btc_per_share = snapshot.btc_holdings / (snapshot.diluted_shares_m * 1e6)
     dilution = (snapshot.diluted_shares_m - snapshot.basic_shares_m) / snapshot.basic_shares_m
     drawdown = snapshot.btc_price / snapshot.average_btc_cost - 1
@@ -833,13 +848,23 @@ def fetch_btc_multi_moments() -> tuple[float, float, float, float, float]:
                     ema = returns[0]
                     for r in returns[1:]:
                         ema = alpha * r + (1.0 - alpha) * ema
-                    return ema * 252.0
+                    # BTC trades 24/7 (365 days/year)
+                    return ema * 365.0
 
                 m_fast = compute_ema_drift(btc_rets, 21)
                 m_med = compute_ema_drift(btc_rets, 63)
                 m_slow = compute_ema_drift(btc_rets, 252)
 
-                mstr_rets = [math.log(mstr_closes[i] / mstr_closes[i - 1]) for i in range(max(1, len(mstr_closes) - 60), len(mstr_closes))]
+                # Exclude flat weekend/holiday carry-forward rows for MSTR equity volatility
+                mstr_active_rets = [
+                    math.log(mstr_closes[i] / mstr_closes[i - 1])
+                    for i in range(1, len(mstr_closes))
+                    if mstr_closes[i] != mstr_closes[i - 1]
+                ]
+                if len(mstr_active_rets) >= 20:
+                    mstr_rets = mstr_active_rets[-60:]
+                else:
+                    mstr_rets = [math.log(mstr_closes[i] / mstr_closes[i - 1]) for i in range(max(1, len(mstr_closes) - 60), len(mstr_closes))]
                 mean_r = sum(mstr_rets) / len(mstr_rets)
                 var = sum((r - mean_r) ** 2 for r in mstr_rets) / max(1, len(mstr_rets) - 1)
                 sigma_mstr = max(0.35, math.sqrt(var) * math.sqrt(252.0))
@@ -868,7 +893,7 @@ def fetch_btc_multi_moments() -> tuple[float, float, float, float, float]:
                 ema = returns[0]
                 for r in returns[1:]:
                     ema = alpha * r + (1.0 - alpha) * ema
-                return ema * 252.0
+                return ema * 365.0
 
             m_fast = compute_ema_drift(log_ret_btc, 21)
             m_med = compute_ema_drift(log_ret_btc, 63)
@@ -946,9 +971,9 @@ def calculate_zones(snapshot: StrategySnapshot, metrics: FinancialMetrics) -> Zo
     premium_ratio = max(0.0, (mstr_p - fair_price) / max(1e-6, fair_price))
     drift_reflexive = rho_reflex * math.tanh(premium_ratio) * max(0.0, math.tanh(m_fast))
 
-    expected_drift = rf_annual + drift_valuation + drift_momentum + drift_reflexive
+    expected_drift = clip(rf_annual + drift_valuation + drift_momentum + drift_reflexive, -0.95, 1.50)
     if reserve_months < 12.0:
-        expected_drift = -1.0  # Structural insolvency defense
+        expected_drift = -0.95  # Structural insolvency defense
 
     # 3. Continuous Optimal Allocation: Merton-Kelly Law
     effective_sigma_sq = (effective_vol**2) * (1.0 + eta_bubble_penalty * (premium_ratio**2))
@@ -967,7 +992,7 @@ def calculate_zones(snapshot: StrategySnapshot, metrics: FinancialMetrics) -> Zo
         d_v = kappa * math.tanh(v_r / sigma_v)
         p_r = max(0.0, (mid - fair_price) / max(1e-6, fair_price))
         d_ref = rho_reflex * math.tanh(p_r) * max(0.0, math.tanh(m_fast))
-        mu_m = rf_annual + d_v + drift_momentum + d_ref
+        mu_m = clip(rf_annual + d_v + drift_momentum + d_ref, -0.95, 1.50)
         s_sq = (effective_vol**2) * (1.0 + eta_bubble_penalty * (p_r**2))
         w_m = clip((mu_m - rf_annual) / max(1e-6, gamma_t * s_sq), 0.0, 1.0)
         if w_m > 0.40:
@@ -1298,11 +1323,11 @@ def maturity_buckets(snapshot: StrategySnapshot) -> Mapping[str, float]:
 
 
 def _fmt_usd(value: float) -> str:
-    return f"${value:,.2f}"
+    return f"-${abs(value):,.2f}" if value < 0 else f"${value:,.2f}"
 
 
 def _fmt_b(value: float) -> str:
-    return f"${value:,.2f}B"
+    return f"-${abs(value):,.2f}B" if value < 0 else f"${value:,.2f}B"
 
 
 def _fmt_pct(value: float) -> str:
@@ -1424,6 +1449,35 @@ Raw BTC timestamp: {dashboard.get("btc_timestamp")}
 """.strip()
 
 
+def _sell_reason_context(snapshot: StrategySnapshot, metrics: FinancialMetrics, zones: ZoneResult) -> tuple[str, str]:
+    """Return (summary_status, portfolio_valuation_analysis) accurate to current mNAV and drift."""
+    if metrics.mnav_diluted < 1.0 and zones.expected_drift < 0:
+        return (
+            "In BEARISH MOMENTUM / RISK-OFF SELL ZONE (mNAV diskon, tren turun)",
+            (
+                f"Harga MSTR ({_fmt_usd(snapshot.mstr_price)}) berada di atas batas atas koridor dinamis "
+                f"(> {_fmt_usd(zones.hold_price)}) akibat momentum/drift negatif (mu = {zones.expected_drift*100:+.1f}% p.a.) "
+                f"meskipun mNAV Diluted masih diskon ({metrics.mnav_diluted:.2f}x). "
+                f"Ini sinyal proteksi risiko (bukan gelembung valuasi)."
+            ),
+        )
+    if metrics.mnav_diluted >= 1.25 or snapshot.mstr_price >= zones.fair_price * 1.50:
+        return (
+            "In OVERHEATED BUBBLE SELL ZONE",
+            (
+                f"Harga MSTR ({_fmt_usd(snapshot.mstr_price)}) melampaui batas atas koridor ekspansi "
+                f"(> {_fmt_usd(zones.hold_price)}). Valuasi memasuki area premium/gelembung ekstrem."
+            ),
+        )
+    return (
+        "In RISK-OFF SELL ZONE (above dynamic fair corridor)",
+        (
+            f"Harga MSTR ({_fmt_usd(snapshot.mstr_price)}) melampaui batas atas koridor dinamis "
+            f"(> {_fmt_usd(zones.hold_price)}), sehingga risk-reward saat ini kurang menarik."
+        ),
+    )
+
+
 def format_telegram_report(run: EngineRun, now: datetime | None = None) -> str:
     snapshot, metrics, zones, buckets = run.snapshot, run.metrics, run.zones, maturity_buckets(run.snapshot)
     source = snapshot.source_metadata
@@ -1433,10 +1487,11 @@ def format_telegram_report(run: EngineRun, now: datetime | None = None) -> str:
         btc_price: calculate_adaptive_btc_scenario(snapshot, metrics, btc_price)[1].fair_price
         for btc_price in levels
     }
+    sell_status, _ = _sell_reason_context(snapshot, metrics, zones)
     findings = [
         f"MSTR trades at {_fmt_usd(snapshot.mstr_price)} versus fair price {_fmt_usd(zones.fair_price)}.",
         f"Multi-horizon continuous drift mu(t) is {zones.expected_drift*100:+.1f}% p.a. with optimal target {zones.merton_optimal_weight*100:.1f}% MSTR.",
-        f"Current status: {'In ACCUMULATION BUY ZONE' if run.decision.action == 'BUY' else 'In EXPANSION HOLD CORRIDOR (Let profits run)' if run.decision.action == 'HOLD' else 'In OVERHEATED BUBBLE SELL ZONE'}.",
+        f"Current status: {'In ACCUMULATION BUY ZONE' if run.decision.action == 'BUY' else 'In EXPANSION HOLD CORRIDOR (Let profits run)' if run.decision.action == 'HOLD' else sell_status}.",
         (
             "Distress gates override normal valuation zones."
             if run.gates.distress
@@ -1717,32 +1772,85 @@ def format_portfolio_recommendation(
         ]
 
     else:  # SELL
-        val_analysis = (
-            f"Harga MSTR ({_fmt_usd(mstr_price)}) melampaui batas atas koridor ekspansi (> {_fmt_usd(hold_price)}). "
-            f"Valuasi memasuki gelembung ekstrem atau tren momentum berbalik arah."
-        )
+        _, val_analysis = _sell_reason_context(run.snapshot, run.metrics, zones)
         port_analysis = (
-            f"Posisi MSTR {mstr_qty:g} saham mencatat P&L {pl_sign}{unrealized_pct:.2f}%. "
+            f"Posisi MSTR {mstr_qty:g} saham mencatat P&L {pl_sign}{unrealized_pct:.2f}% ({pl_sign}{_fmt_usd(unrealized_pl)}). "
             f"Nilai pasar saham: {_fmt_usd(mstr_market_val)}."
         )
         if mstr_qty > 0:
             sell_qty = max(1.0, round(mstr_qty * 0.7, 1))
-            advice_lines = [
-                "1. De-risking & Amankan Cuan:\nDisarankan menjual sebagian besar atau seluruh posisi untuk mengunci keuntungan ke Kas USD / BIL.",
-                "2. Disiplin Proteksi Modal:\nMencegah kerugian drawdown parah saat gelembung mengalami de-leveraging.",
-            ]
+            if unrealized_pl >= 0:
+                advice_lines = [
+                    "1. De-risking & Amankan Cuan:\nDisarankan menjual sebagian besar atau seluruh posisi untuk mengunci keuntungan ke Kas USD / BIL.",
+                    "2. Disiplin Proteksi Modal:\nMengurangi risiko drawdown jika valuasi atau momentum berbalik arah.",
+                ]
+            else:
+                advice_lines = [
+                    "1. De-risking & Kendalikan Kerugian:\nPosisi saat ini masih rugi; pertimbangkan kurangi eksposur/cut loss sebagian atau seluruhnya ke Kas USD / BIL untuk mencegah drawdown lebih dalam.",
+                    "2. Disiplin Proteksi Modal:\nUtamakan menjaga modal tunai agar siap masuk kembali saat harga dan momentum membaik.",
+                ]
             shortcuts = [
                 f"👉 Jual Sebagian:\n/sell_mstr {sell_qty:g} {mstr_price:,.2f}",
                 f"👉 Jual Semua:\n/sell_mstr {mstr_qty:g} {mstr_price:,.2f}",
             ]
         else:
             advice_lines = [
-                "1. Sikap Defensif:\nTetap 100% di kas USD. Pasar sedang di puncak euforia gelembung.",
-                "2. Sabar Menunggu:\nTunggu koreksi sehat sebelum mempertimbangkan posisi baru.",
+                "1. Sikap Defensif:\nTetap 100% di kas USD sambil memantau stabilitas harga dan momentum.",
+                "2. Sabar Menunggu:\nTunggu koreksi sehat atau pembalikan tren sebelum membuka posisi baru.",
             ]
             shortcuts = [
                 "👉 Cek Saldo Kas:\n/cash",
             ]
+
+    avg_strategy_block = ""
+    if mstr_qty > 0 and mstr_avg_cost > 0:
+        avg_gap_usd = mstr_price - mstr_avg_cost
+        avg_gap_pct = (avg_gap_usd / mstr_avg_cost) * 100.0
+        gap_sign = "+" if avg_gap_usd >= 0 else ""
+        if mstr_price < mstr_avg_cost:
+            breakeven_gain_pct = ((mstr_avg_cost / max(mstr_price, 1e-6)) - 1.0) * 100.0
+            gap_line = (
+                f"Harga {_fmt_usd(mstr_price)} berada {gap_sign}{avg_gap_pct:.1f}% "
+                f"({gap_sign}{_fmt_usd(avg_gap_usd)}/saham) dari avg {_fmt_usd(mstr_avg_cost)} "
+                f"— butuh naik +{breakeven_gain_pct:.1f}% untuk impas."
+            )
+            if action in ("BUY", "STRONG BUY", "ACCUMULATE"):
+                avg_action = (
+                    "Harga sudah di bawah avg beli sekaligus di zona BUY. "
+                    "Boleh average down bertahap (sesuai kas USD yang tersedia) untuk menurunkan harga modal."
+                )
+            elif action in ("HOLD", "REDUCE"):
+                avg_action = (
+                    f"Tahan posisi saat ini dan jangan terburu-buru average down. "
+                    f"Tunggu koreksi ke zona BUY (≤ {_fmt_usd(accumulate_price)}) jika ingin menurunkan avg beli."
+                )
+            else:
+                avg_action = (
+                    f"Jangan average down di zona SELL. Fokus kendalikan risiko (trim/jual bertahap ke Kas USD "
+                    f"untuk siap masuk ulang di zona BUY ≤ {_fmt_usd(accumulate_price)}), atau jika memilih tahan "
+                    f"menuju impas pastikan siap menahan volatilitas/drawdown tanpa margin."
+                )
+        else:
+            gap_line = (
+                f"Harga {_fmt_usd(mstr_price)} berada {gap_sign}{avg_gap_pct:.1f}% "
+                f"({gap_sign}{_fmt_usd(avg_gap_usd)}/saham) di atas avg {_fmt_usd(mstr_avg_cost)} (posisi untung)."
+            )
+            if action in ("BUY", "STRONG BUY", "ACCUMULATE"):
+                avg_action = (
+                    "Posisi sudah untung dan masih di zona BUY; boleh tambah posisi (average up) secara terbatas "
+                    "selama bobot tetap disiplin."
+                )
+            elif action in ("HOLD", "REDUCE"):
+                avg_action = (
+                    f"Biarkan profit berjalan (hold) dengan disiplin; pertimbangkan trailing stop di atas avg beli "
+                    f"({_fmt_usd(mstr_avg_cost)}) agar keuntungan tetap terjaga."
+                )
+            else:
+                avg_action = (
+                    "Posisi sudah untung di zona SELL; ideal untuk take profit bertahap (kunci modal awal/sebagian profit) "
+                    "dan sisakan porsi kecil jika ingin ikut potensi lanjutan."
+                )
+        avg_strategy_block = f"\n\n• Strategi Berdasarkan Avg Beli ({_fmt_usd(mstr_avg_cost)}):\n{gap_line}\n{avg_action}"
 
     if run.gates.strong_buy_blocked:
         advice_lines.append("⚠️ Catatan Risiko:\nStrong Buy dibatasi oleh gate fundamental; pertahankan kehati-hatian.")
@@ -1789,7 +1897,7 @@ Fair Price: {_fmt_usd(fair_price)}
 {val_analysis}
 
 • Kondisi Portofolio Anda:
-{port_analysis}
+{port_analysis}{avg_strategy_block}
 
 • Saran Aksi Hari Ini:
 {advice_block}
@@ -1924,21 +2032,32 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         # Message Dispatch Priority:
+        has_telegram_creds = bool(os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("TELEGRAM_CHAT_ID"))
+        if not has_telegram_creds:
+            print("Telegram credentials unavailable; report rendered but not sent.", file=sys.stderr)
+            return 0
+
         # 1. If even 1 Layer 1 component failed, immediately send warning alert first!
         if warning_report:
-            send_telegram_message(warning_report)
+            if not send_telegram_message(warning_report):
+                print("::warning::Failed to send Layer 1 warning alert to Telegram.", file=sys.stderr)
             import time
 
             time.sleep(1)
 
         # 2. Decision Engine Snapshot Report
         if not send_telegram_message(report):
-            print("Telegram credentials unavailable; report rendered but not sent.", file=sys.stderr)
-        elif portfolio_report:
+            print("ERROR: Failed to send MSTR Decision Engine report to Telegram.", file=sys.stderr)
+            return 1
+
+        # 3. Portfolio & Recommendation Report
+        if portfolio_report:
             import time
 
             time.sleep(1)
-            send_telegram_message(portfolio_report)
+            if not send_telegram_message(portfolio_report):
+                print("ERROR: Failed to send Portfolio & Recommendation report to Telegram.", file=sys.stderr)
+                return 1
         return 0
     except Exception as exc:
         record_layer1_failure("Sistem Utama / Eksekusi Bot", str(exc), "Emergency Error Handler")
