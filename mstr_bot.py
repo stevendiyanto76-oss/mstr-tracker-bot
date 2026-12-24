@@ -668,17 +668,6 @@ def fetch_strategy_snapshot(
         "net_leverage": (_parse_number(btc.get("debtByBN"), "debtByBN") or 0) / 100 if btc.get("debtByBN") is not None else None,
         "amplification": (_parse_number(btc.get("debtPrefByBN"), "debtPrefByBN") or 0) / 100 if btc.get("debtPrefByBN") is not None else None,
     }
-    direct_usd_reserve_b = (
-        _money_to_b(btc.get("usdReserve"), "usdReserve", "m")
-        or _money_to_b(mstr.get("usdReserve"), "usdReserve", "m")
-        or _money_to_b(btc.get("cashReserve"), "cashReserve", "m")
-        or _money_to_b(mstr.get("cashReserve"), "cashReserve", "m")
-    )
-    resolved_usd_reserve_b = (
-        direct_usd_reserve_b
-        if direct_usd_reserve_b is not None and direct_usd_reserve_b >= 0
-        else market_cap_b + debt_b + preferred_b - enterprise_value_b
-    )
     snapshot = StrategySnapshot(
         snapshot_date=snapshot_date or _wib_today(),
         btc_price=_require_number(btc.get("ufPrice"), "btc_price", positive=True),
@@ -692,7 +681,7 @@ def fetch_strategy_snapshot(
         enterprise_value_b=enterprise_value_b,
         debt_b=debt_b,
         preferred_b=preferred_b,
-        usd_reserve_b=resolved_usd_reserve_b,
+        usd_reserve_b=market_cap_b + debt_b + preferred_b - enterprise_value_b,
         usd_div_coverage_months=_require_number(btc.get("usdMonthsOfDividends"), "usdMonthsOfDividends", positive=False),
         btc_div_coverage_years=_require_number(btc.get("btcYearsOfDividends"), "btcYearsOfDividends", positive=False),
         annual_dividends_b=_require_money_b(btc.get("totalAnnualDividends"), "totalAnnualDividends", "usd", positive=False),
@@ -761,11 +750,7 @@ def calculate_financial_metrics(snapshot: StrategySnapshot) -> FinancialMetrics:
     btc_nav_b = snapshot.btc_price * snapshot.btc_holdings / 1e9
     basic_market_cap_b = snapshot.mstr_price * snapshot.basic_shares_m / 1000
     diluted_market_cap_b = snapshot.mstr_price * snapshot.diluted_shares_m / 1000
-    usd_reserve_b = (
-        round(snapshot.usd_reserve_b, 12)
-        if math.isfinite(snapshot.usd_reserve_b) and snapshot.usd_reserve_b >= 0
-        else round(snapshot.market_cap_b + snapshot.debt_b + snapshot.preferred_b - snapshot.enterprise_value_b, 12)
-    )
+    usd_reserve_b = round(snapshot.market_cap_b + snapshot.debt_b + snapshot.preferred_b - snapshot.enterprise_value_b, 12)
     btc_per_share = snapshot.btc_holdings / (snapshot.diluted_shares_m * 1e6)
     dilution = (snapshot.diluted_shares_m - snapshot.basic_shares_m) / snapshot.basic_shares_m
     drawdown = snapshot.btc_price / snapshot.average_btc_cost - 1
