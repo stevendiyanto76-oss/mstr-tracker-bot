@@ -1,11 +1,11 @@
 {
   "fingerprint": {
-    "annual_dividends_b": 1.257166,
+    "annual_dividends_b": 1.227625,
     "average_btc_cost": 75340.0,
-    "basic_shares_m": 450.764,
-    "btc_div_coverage_years": 33.164212,
-    "btc_holdings": 855000.0,
-    "btc_price": 48763.653034,
+    "basic_shares_m": 455.639,
+    "btc_div_coverage_years": 34.240016,
+    "btc_holdings": 855000.21,
+    "btc_price": 49162.452206,
     "btc_yield_ytd_pct": -8.7,
     "debt_b": 6.714,
     "debt_schedule": [
@@ -46,34 +46,34 @@
         "put_date": "2029-06-15"
       }
     ],
-    "diluted_shares_m": 480.293,
-    "preferred_b": 11.241,
-    "usd_div_coverage_months": 45.225528,
-    "usd_reserve_b": 4.737
+    "diluted_shares_m": 485.166,
+    "preferred_b": 10.995,
+    "usd_div_coverage_months": 46.753683,
+    "usd_reserve_b": 4.783
   },
-  "fingerprint_hash": "d1801324e58779fdfa3f945a00798de5c95818f79feb59003c4ad7261b9b8bf8",
+  "fingerprint_hash": "5dade2dd4cf0f7d9fe10e80d0e780e4eb3428fbc89994e4a2da36c4d843954b6",
   "last_action": "SELL",
-  "updated_at_utc": "2026-12-28T02:06:51+00:00",
+  "updated_at_utc": "2026-12-29T04:12:41+00:00",
   "zones": {
-    "accretion_score": 0.46456484486326627,
-    "accumulate_mnav": 0.7346304879237586,
-    "accumulate_price": 38.33262741529767,
+    "accretion_score": 0.11848946124050443,
+    "accumulate_mnav": 0.7314718528338797,
+    "accumulate_price": 38.7921243581521,
     "effective_vol": 0.9824596200865365,
-    "expected_drift": -0.5644366121198232,
-    "fair_ev_nav": 0.7346304879237586,
-    "fair_price": 38.33262741529767,
-    "hold_mnav": 0.9182881099046982,
-    "hold_price": 47.91578426912209,
+    "expected_drift": -0.95,
+    "fair_ev_nav": 0.7314718528338797,
+    "fair_price": 38.7921243581521,
+    "hold_mnav": 0.9143398160423497,
+    "hold_price": 48.49015544769013,
     "liquidity_score": 1,
     "maturity_pressure": 0.0,
     "merton_optimal_weight": 0.0,
-    "reduce_mnav": 0.9182881099046982,
-    "reduce_price": 47.91578426912209,
+    "reduce_mnav": 0.9143398160423497,
+    "reduce_price": 48.49015544769013,
     "risk_score": 0.7280745251081706,
-    "strong_buy_mnav": 0.5877043903390069,
-    "strong_buy_price": 28.749470561473252,
-    "structural_floor": 0.2930473332174319,
-    "tail_coverage_score": 0.9098757552619494,
-    "uncertainty_band": 0.23107843337841943
+    "strong_buy_mnav": 0.5851774822671038,
+    "strong_buy_price": 29.094093268614074,
+    "structural_floor": 0.2837233286728967,
+    "tail_coverage_score": 0.9252277933343572,
+    "uncertainty_band": 0.23105460956794457
   }
 }
