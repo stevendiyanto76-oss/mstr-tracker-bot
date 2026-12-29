@@ -1,54 +1,56 @@
 {
   "audit": {
-    "generated_at": "2026-12-28T20:10:59.676Z",
+    "generated_at": "2026-12-29T03:03:25.937Z",
     "ledger_hash": "57e12a717cb81b6f62ca47aaa775e85792219bdf48c1b57b0b452afa80b105b2",
     "source_commit_sha": "2208b5baf9ab8d111252df46a7a29dc3d1743fe8"
   },
   "challenge": {
     "id": "mstr-live-thesis-v1",
     "include_legacy_position": false,
-    "last_updated_at": "2026-12-28T20:10:59.676Z",
+    "last_updated_at": "2026-12-29T03:03:25.937Z",
     "name": "MSTR Live Thesis Challenge",
     "start_at": "2026-06-26T22:13:45+00:00",
     "status": "active"
   },
   "disclaimer": "Public ledger history is not broker verification and is not investment advice.",
-  "generated_at": "2026-12-28T20:10:59.676Z",
+  "generated_at": "2026-12-29T03:03:25.937Z",
   "market": {
-    "btc_as_of": "2026-12-28T20:10:59.676Z",
-    "btc_price": "48679.30483797178",
-    "fetched_at": "2026-12-28T20:10:59.676Z",
-    "freshness": "fresh",
+    "btc_as_of": "2026-12-29T03:03:25.937Z",
+    "btc_price": "48903.43868720539",
+    "fetched_at": "2026-12-29T03:03:25.937Z",
+    "freshness": "fallback",
     "fx_as_of": "2026-12-28",
-    "market_status": "OPEN",
-    "mstr_price": "63.72",
-    "price_as_of": "2026-12-28T20:10:59.676Z",
+    "market_status": "CLOSED",
+    "mstr_price": "63.6",
+    "price_as_of": "2026-12-29T03:03:25.937Z",
     "sources": {
       "BTC": "Strategy",
       "MSTR": "Strategy",
       "USD_IDR": "Bank Indonesia JISDOR"
     },
     "usd_idr": "18458",
-    "warnings": []
+    "warnings": [
+      "USD/IDR is using the last successful Bank Indonesia JISDOR value"
+    ]
   },
   "portfolio": {
-    "absolute_pl_usd": "-195.67587",
-    "cash_allocation_pct": "0.005691657359500415627314365913584282028098",
+    "absolute_pl_usd": "-197.16771",
+    "cash_allocation_pct": "0.005702395723271499710725773838432804095618",
     "cash_idr": "0",
     "cash_idr_equivalent": "0",
     "cash_usd": "0.04509",
-    "mstr_allocation_pct": "99.99430834264049958437268563408641571797",
+    "mstr_allocation_pct": "99.9942976042767285002892742261615671959",
     "mstr_average_cost": "93.64984797297297297297297297297297297305",
     "mstr_cost_basis": "1164.254910000000000000000000000000000001",
-    "mstr_market_value": "792.16704",
+    "mstr_market_value": "790.6752",
     "mstr_quantity": "12.432",
     "net_contributions_usd": "987.888",
     "realized_pl_usd": "176.412",
     "setup_required": false,
-    "total_portfolio_idr": "14622651.49554",
-    "total_portfolio_usd": "792.21213",
-    "total_return_pct": "-19.80749538409212380350808998590933385161",
-    "unrealized_pl_usd": "-372.087870000000000000000000000000000001"
+    "total_portfolio_idr": "14595115.11282",
+    "total_portfolio_usd": "790.72029",
+    "total_return_pct": "-19.95850845439968903357465623633448326126",
+    "unrealized_pl_usd": "-373.579710000000000000000000000000000001"
   },
   "schema_version": 1
 }
