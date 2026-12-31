@@ -1,28 +1,28 @@
 {
   "audit": {
-    "generated_at": "2026-12-31T02:50:42.399Z",
+    "generated_at": "2026-12-31T11:17:13.852Z",
     "ledger_hash": "57e12a717cb81b6f62ca47aaa775e85792219bdf48c1b57b0b452afa80b105b2",
     "source_commit_sha": "2208b5baf9ab8d111252df46a7a29dc3d1743fe8"
   },
   "challenge": {
     "id": "mstr-live-thesis-v1",
     "include_legacy_position": false,
-    "last_updated_at": "2026-12-31T02:50:42.399Z",
+    "last_updated_at": "2026-12-31T11:17:13.852Z",
     "name": "MSTR Live Thesis Challenge",
     "start_at": "2026-06-26T22:13:45+00:00",
     "status": "active"
   },
   "disclaimer": "Public ledger history is not broker verification and is not investment advice.",
-  "generated_at": "2026-12-31T02:50:42.399Z",
+  "generated_at": "2026-12-31T11:17:13.852Z",
   "market": {
-    "btc_as_of": "2026-12-31T02:50:42.399Z",
-    "btc_price": "50941.134600702506",
-    "fetched_at": "2026-12-31T02:50:42.399Z",
+    "btc_as_of": "2026-12-31T11:17:13.852Z",
+    "btc_price": "51033.210135434354",
+    "fetched_at": "2026-12-31T11:17:13.852Z",
     "freshness": "fallback",
     "fx_as_of": "2026-12-28",
     "market_status": "CLOSED",
     "mstr_price": "62.42",
-    "price_as_of": "2026-12-31T02:50:42.399Z",
+    "price_as_of": "2026-12-31T11:17:13.852Z",
     "sources": {
       "BTC": "Strategy",
       "MSTR": "Strategy",
